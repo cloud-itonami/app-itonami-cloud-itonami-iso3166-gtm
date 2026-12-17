@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-iso3166-gtm" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-iso3166--v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.guatemalamarketentrycompliance" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.iso3166gtm" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIso3166Gtm" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Guatemala Public-Sector Market-Entry Compliance Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for navigating Guatemalan public-procurement registration (GUATECOMPRAS/RGAE), tax and commercial registration (SAT/Registro Mercantil), and compliance governance for independent market-entry" as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/guatemala-market-entry-compliance-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISO3166-GTM Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISO3166-GTM: cloud-itonami-iso3166-gtm" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.KuniChiikiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "iso3166GtmToRepositoryAnchor",
+    "fromObject": "Iso3166GtmSchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "iso3166GtmToCanonicalParent",
+    "fromObject": "Iso3166GtmSchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 7 as const;
+export const SDK_PACKAGE_NAME = "@itonami/iso3166-gtm-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "MarketEntryOperator": "entityId",
-  "ProcurementRegistration": "registrationId",
-  "TaxComplianceRecord": "taxRecordId",
-  "ComplianceGovernor": "governorId",
-  "FilingDraft": "draftId",
-  "RegulatoryPhase": "phaseId"
+  "Iso3166GtmSchemeEntry": "schemeEntryId",
+  "Iso3166GtmConceptNode": "conceptNodeId",
+  "Iso3166GtmCrosswalkEdge": "crosswalkEdgeId",
+  "Iso3166GtmReceipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "register-for-procurement": {
-    "objectType": "ProcurementRegistration",
-    "primaryKey": "registrationId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Iso3166GtmSchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "verify-tax-solvencia": {
-    "objectType": "TaxComplianceRecord",
-    "primaryKey": "taxRecordId"
+  "register-concept-node": {
+    "objectType": "Iso3166GtmConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "evaluate-compliance-proposal": {
-    "objectType": "ComplianceGovernor",
-    "primaryKey": "governorId"
-  },
-  "draft-filing-document": {
-    "objectType": "FilingDraft",
-    "primaryKey": "draftId"
-  },
-  "advance-regulatory-phase": {
-    "objectType": "RegulatoryPhase",
-    "primaryKey": "phaseId"
+  "record-crosswalk-edge": {
+    "objectType": "Iso3166GtmCrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
