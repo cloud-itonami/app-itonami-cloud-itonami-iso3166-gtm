@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FilingDraft } from './FilingDraft.js';
+import type { Iso3166GtmSchemeEntry } from './Iso3166GtmSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,37 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ComplianceGovernor {
+export namespace Iso3166GtmReceipt {
   export type PropertyKeys =
-    | 'autoCommitEnabled'
-    | 'checkCount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorId'
-    | 'hardViolationCount'
-    | 'lastEvaluatedAt'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly evaluatedFilings: FilingDraft.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166GtmSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AutoCommitEnabled'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly autoCommitEnabled: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CheckCount'
-     */
-    readonly checkCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,21 +70,39 @@ export namespace ComplianceGovernor {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly governorId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HardViolationCount'
+     *   display name: 'ReceiptId'
      */
-    readonly hardViolationCount: $PropType['integer'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'LastEvaluatedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly lastEvaluatedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -100,38 +115,44 @@ export namespace ComplianceGovernor {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ComplianceGovernor, ComplianceGovernor.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166GtmReceipt, Iso3166GtmReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ComplianceGovernor.Props = keyof ComplianceGovernor.Props,
-  > = $Osdk.Instance<ComplianceGovernor, OPTIONS, K>;
+    K extends keyof Iso3166GtmReceipt.Props = keyof Iso3166GtmReceipt.Props,
+  > = $Osdk.Instance<Iso3166GtmReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ComplianceGovernor.Props = keyof ComplianceGovernor.Props,
+    K extends keyof Iso3166GtmReceipt.Props = keyof Iso3166GtmReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ComplianceGovernor extends $ObjectTypeDefinition {
+export interface Iso3166GtmReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ComplianceGovernor';
-  primaryKeyApiName: 'governorId';
+  apiName: 'Iso3166GtmReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ComplianceGovernor.ObjectSet;
-    props: ComplianceGovernor.Props;
-    linksType: ComplianceGovernor.Links;
-    strictProps: ComplianceGovernor.StrictProps;
-    requiredProps: 'governorId';
-    apiName: 'ComplianceGovernor';
-    description: 'An independent Market-Entry Compliance Governor that evaluates proposals against five priority-ordered checks.';
-    displayName: 'Compliance Governor';
+    objectSet: Iso3166GtmReceipt.ObjectSet;
+    props: Iso3166GtmReceipt.Props;
+    linksType: Iso3166GtmReceipt.Links;
+    strictProps: Iso3166GtmReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166GtmReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-GTM.';
+    displayName: 'ISO3166-GTM Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,30 +160,24 @@ export interface ComplianceGovernor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      evaluatedFilings: $ObjectMetadata.Link<FilingDraft, true>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166GtmSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'governorId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AutoCommitEnabled'
+       *   display name: 'CanonicalTargetId'
        */
-      autoCommitEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CheckCount'
-       */
-      checkCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,21 +205,39 @@ export interface ComplianceGovernor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorId'
+       *   display name: 'OntologyVerificationState'
        */
-      governorId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HardViolationCount'
+       *   display name: 'ReceiptId'
        */
-      hardViolationCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastEvaluatedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      lastEvaluatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,22 +250,28 @@ export interface ComplianceGovernor extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ComplianceGovernor';
+    rid: 'ri.Iso3166GtmReceipt';
     status: 'ACTIVE';
-    titleProperty: 'governorId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ComplianceGovernor = {
+export const Iso3166GtmReceipt = {
   type: 'object',
-  apiName: 'ComplianceGovernor',
+  apiName: 'Iso3166GtmReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'governorId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ComplianceGovernor',
+    rid: 'ri.Iso3166GtmReceipt',
   },
-} satisfies ComplianceGovernor & { internalDoNotUseMetadata: { rid: string } } as ComplianceGovernor;
+} satisfies Iso3166GtmReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166GtmReceipt;

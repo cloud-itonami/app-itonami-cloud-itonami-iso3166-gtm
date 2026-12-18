@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ComplianceGovernor } from './ComplianceGovernor.js';
-import type { ProcurementRegistration } from './ProcurementRegistration.js';
+import type { Iso3166GtmConceptNode } from './Iso3166GtmConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,32 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FilingDraft {
+export namespace Iso3166GtmCrosswalkEdge {
   export type PropertyKeys =
-    | 'confidenceScore'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'draftId'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorId'
-    | 'isApproved'
-    | 'targetAgency'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governor: $SingleLinkAccessor<ComplianceGovernor>;
-    readonly relatedRegistrations: ProcurementRegistration.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Iso3166GtmConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConfidenceScore'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly confidenceScore: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,9 +58,9 @@ export namespace FilingDraft {
     /**
      *   property status: active
      *
-     *   display name: 'DraftId'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly draftId: $PropType['string'];
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -75,21 +82,33 @@ export namespace FilingDraft {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorId'
+     *   display name: 'MappingRelation'
      */
-    readonly governorId: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsApproved'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isApproved: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetAgency'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly targetAgency: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -105,35 +124,35 @@ export namespace FilingDraft {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FilingDraft, FilingDraft.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166GtmCrosswalkEdge, Iso3166GtmCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FilingDraft.Props = keyof FilingDraft.Props,
-  > = $Osdk.Instance<FilingDraft, OPTIONS, K>;
+    K extends keyof Iso3166GtmCrosswalkEdge.Props = keyof Iso3166GtmCrosswalkEdge.Props,
+  > = $Osdk.Instance<Iso3166GtmCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FilingDraft.Props = keyof FilingDraft.Props,
+    K extends keyof Iso3166GtmCrosswalkEdge.Props = keyof Iso3166GtmCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FilingDraft extends $ObjectTypeDefinition {
+export interface Iso3166GtmCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FilingDraft';
-  primaryKeyApiName: 'draftId';
+  apiName: 'Iso3166GtmCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FilingDraft.ObjectSet;
-    props: FilingDraft.Props;
-    linksType: FilingDraft.Links;
-    strictProps: FilingDraft.StrictProps;
-    requiredProps: 'draftId';
-    apiName: 'FilingDraft';
-    description: 'A draft filing document prepared by the MarketEntry-LLM for submission to a regulatory body.';
-    displayName: 'Filing Draft';
+    objectSet: Iso3166GtmCrosswalkEdge.ObjectSet;
+    props: Iso3166GtmCrosswalkEdge.Props;
+    linksType: Iso3166GtmCrosswalkEdge.Links;
+    strictProps: Iso3166GtmCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Iso3166GtmCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISO3166-GTM concepts to external registries.';
+    displayName: 'ISO3166-GTM Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -141,25 +160,30 @@ export interface FilingDraft extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governor: $ObjectMetadata.Link<ComplianceGovernor, false>;
-      relatedRegistrations: $ObjectMetadata.Link<ProcurementRegistration, true>;
+      sourceConcept: $ObjectMetadata.Link<Iso3166GtmConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'draftId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ConfidenceScore'
+       *   display name: 'CanonicalTargetId'
        */
-      confidenceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -169,9 +193,9 @@ export interface FilingDraft extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DraftId'
+       *   display name: 'CrosswalkEdgeId'
        */
-      draftId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,21 +217,33 @@ export interface FilingDraft extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorId'
+       *   display name: 'MappingRelation'
        */
-      governorId: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsApproved'
+       *   display name: 'OntologyVerificationState'
        */
-      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetAgency'
+       *   display name: 'RepositoryAnchorId'
        */
-      targetAgency: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -221,21 +257,21 @@ export interface FilingDraft extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.FilingDraft';
+    rid: 'ri.Iso3166GtmCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'draftId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FilingDraft = {
+export const Iso3166GtmCrosswalkEdge = {
   type: 'object',
-  apiName: 'FilingDraft',
+  apiName: 'Iso3166GtmCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'draftId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FilingDraft',
+    rid: 'ri.Iso3166GtmCrosswalkEdge',
   },
-} satisfies FilingDraft & { internalDoNotUseMetadata: { rid: string } } as FilingDraft;
+} satisfies Iso3166GtmCrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Iso3166GtmCrosswalkEdge;

@@ -1,5 +1,3 @@
-export { advanceRegulatoryPhase } from './actions/advanceRegulatoryPhase.js';
-export { draftFilingDocument } from './actions/draftFilingDocument.js';
-export { evaluateComplianceProposal } from './actions/evaluateComplianceProposal.js';
-export { registerForProcurement } from './actions/registerForProcurement.js';
-export { verifyTaxSolvencia } from './actions/verifyTaxSolvencia.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';
